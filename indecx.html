@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plaidoyer : Individu & Collectif</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --c1: #2d6a4f; --c2: #6a040f; --c3: #0077b6; --c4: #ffb703;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .wrapper {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Chaque colonne */
+        .panel {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            border-right: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+        }
+
+        .panel:hover { flex: 4; }
+
+        /* Conteneur du texte avec scrollbar invisible */
+        .inner-content {
+            padding: 60px 40px;
+            height: 100%;
+            overflow-y: auto;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE/Edge */
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
+        }
+
+        .inner-content::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+
+        /* Titres et Badges */
+        .badge {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        /* Corps du texte */
+        .text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            text-align: justify;
+            opacity: 0.3;
+            transition: opacity 0.5s ease;
+        }
+
+        .panel:hover .text { opacity: 1; }
+
+        p { margin-bottom: 20px; }
+
+        /* Styles spécifiques par cause */
+        .p1 { background: linear-gradient(135deg, #081c15, #1b4332); color: #b7e4c7; }
+        .p2 { background: linear-gradient(135deg, #3a0000, #6a040f); color: #ff8c8c; }
+        .p3 { background: linear-gradient(135deg, #001233, #0077b6); color: #ade8f4; }
+        .p4 { background: linear-gradient(135deg, #3d2b00, #ffb703); color: #fff3b0; }
+
+        .p1 h2, .p1 .badge { color: #52b788; }
+        .p2 h2, .p2 .badge { color: #ef233c; }
+        .p3 h2, .p3 .badge { color: #48cae4; }
+        .p4 h2, .p4 .badge { color: #fb8500; }
+
+        /* Effet de focus */
+        .panel:not(:hover) { filter: grayscale(0.8) brightness(0.5); }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .wrapper { flex-direction: column; overflow-y: auto; }
+            .panel { height: auto; flex: none; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+            .panel:hover { flex: none; }
+            .text { opacity: 1; padding-bottom: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        
+        <section class="panel p1">
+            <div class="inner-content">
+                <span class="badge">Cause 01</span>
+                <h2>Le Cri de la Planète</h2>
+                <div class="text">
+                    <p>Bonjour à tous, j'aimerais vous donner mon point de vue sur une cause environnementale qui me tient à cœur. Il n'y a pas longtemps, j'ai entendu un discours assez choquant d'un président de la République, celui des États-Unis, Donald Trump. Dans celui-ci, il affirme que le réchauffement climatique n'existe pas et que ce sont les Chinois qui ont inventé tout cela.</p>
+                    <p>Il a aussi dit que justement, la fonte des glaces ouvrirait des voies maritimes. Tous les habitants des États-Unis le croient alors que de nos jours, il y a de plus en plus de catastrophes naturelles comme par exemple beaucoup plus d'inondations, de tempêtes violentes, de séismes et bien plus encore.</p>
+                    <p>Mais aussi avec la fonte des glaces, il pourrait y avoir dans les années à venir des continents entiers qui se retrouveraient sous la mer. En hiver, il fait de plus en plus chaud et il y a moins de neige, et en été les températures montent de plus en plus jusqu'à parfois un niveau que certaines personnes ne supportent pas. Avec cela, des animaux vont devoir migrer ou parfois même mourir.</p>
+                    <p>Justement, j'aimerais vous parler des pandas. Comme dans le roman graphique <em>Impact</em>, nous pouvons voir qu'il est le symbole du livre avec sa cicatrice sur l'œil. Le panda est souvent représenté comme discret, solitaire et calme, mais il est très menacé d'extinction. Les pandas devaient arriver principalement en Chine en 2027, mais cette date a été largement avancée à cause justement du réchauffement climatique car les pandas se nourrissent surtout de bambous, mais les bambous ont un système de reproduction particulier ce qui, avec le réchauffement climatique, les font disparaître. Voilà donc pourquoi les pandas migrent en Chine et sont vulnérables.</p>
+                    <p>Prenons aussi le film <em>Wall-E</em>, c'est un film où la planète est complètement polluée et des robots se chargent de la nettoyer pendant que les humains vivent dans des vaisseaux spatiaux. Au début, tous les humains ne prêtent pas attention à la planète et à la fin tout le monde commence à faire des efforts donc la planète reprend vie de plus en plus. Avec cela, nous pouvons voir que chaque effort est bénéfique et que si tout le monde faisait attention, la planète irait beaucoup mieux, les animaux ne seraient plus en voie d'extinction et l'espérance de vie augmenterait énormément.</p>
+                    <p>Je vous ai donc écrit ce discours non pas pour que vous soyez écologistes ou autre mais juste pour dire que le réchauffement climatique est bien là et que chaque petit geste (de chacun) compte. Il ne faut pas croire tout ce que l'on voit sur les réseaux mais juste regarder dehors et voir que tout va mal, que tout le monde pollue pour vivre sa vie sans penser aux autres et à tout ce qui peut se produire à cause d'eux. Merci de m'avoir écouté et vive la planète !</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel p2">
+            <div class="inner-content">
+                <span class="badge">Cause 02</span>
+                <h2>L'Ombre du Centre-Ville</h2>
+                <div class="text">
+                    <p>Hier, vers 19h, une supérette dans le centre-ville a été victime d'un braquage. Au moment des faits, plusieurs clients se trouvaient à l'intérieur. D'après les premiers témoignages, deux hommes cagoulés sont entrés brusquement dans la supérette.</p>
+                    <p>L'un s'est dirigé vers la caisse en demandant l'argent tandis que l'autre est resté vers la porte pour surveiller. La situation a été rapide, mais stressante pour les clients présents à l'intérieur. Le gérant de la supérette, très surpris, n'a pas résisté et a donné l'argent de la caisse.</p>
+                    <p>Les braqueurs ont ensuite quitté les lieux en courant et ont disparu dans une rue voisine. La police est ensuite arrivée peu de temps après pour sécuriser la zone et interroger les témoins. Une enquête a été ouverte afin de retrouver les braqueurs. La supérette a des images de caméras de surveillance qui pourraient aider les policiers à retrouver les braqueurs.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel p3">
+            <div class="inner-content">
+                <span class="badge">Cause 03</span>
+                <h2>Le Temps des Chiffres</h2>
+                <div class="text">
+                    <p>Aujourd'hui, notre belle planète bleue, dotée de grandes forêts verdoyantes et de montagnes tellement élevées qu'elles pourraient toucher la lune, de mers et d'océans qui s'étendent à perte de vue, est en danger. Malgré la beauté de la Terre, celle-ci n'est pas préservée comme elle devrait l'être, elle est dégradée, exploitée : 15,3 milliards d'arbres sont abattus par an donc 42 millions par jour soit environ 2 millions d'arbres par minute et demie.</p>
+                    <p>Pour trouver ces données, j'ai effectué une recherche sur le moteur de recherche Google, ce qui a consommé 0,25 litre d'eau. Suis-je responsable de cette consommation ? Est-ce que Google est plus responsable que moi ? Mais finalement, qui est responsable ? Cela amène à beaucoup d'interrogations mais une seule réponse peut être entendue : Nous sommes tous responsables et pouvons tous agir pour conserver celle qui nous héberge le plus longtemps possible.</p>
+                    <p>La responsabilité individuelle est quelque chose qui nous concerne tous mais qui est différente selon les personnes. Certaines personnes sont plus engagées que d'autres, cela dépend de la volonté de chacun. Pour améliorer notre consommation et donc la réduire, nous pouvons régler ou diminuer notre température pour le chauffage ou/et la clim, ne pas laisser allumer la lumière inutilement, favoriser l'éclairage naturel.</p>
+                    <p>La responsabilité collective est une obligation. Elle concerne les entreprises, les institutions mais aussi nous-mêmes ; elle consiste à prévenir ou réparer les dommages causés à l'environnement. La responsabilité collective est notre responsabilité dans la société par exemple : en soutenant des associations comme Plastnat, en sensibilisant notre entourage, en participant à des collectes de déchets.</p>
+                    <p>Finalement, notre responsabilité envers l'environnement est collective et individuelle. La société d'aujourd'hui rend cette tâche encore plus rigoureuse qu'elle ne l'est déjà. Nous devons vite réagir, le temps compte ! Lors de ce discours, environ 4 000 000 d'arbres ont été tristement abattus.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel p4">
+            <div class="inner-content">
+                <span class="badge">Cause 04</span>
+                <h2>L'Union Fait la Force</h2>
+                <div class="text">
+                    <p>Responsabilité individuelle ou collective ? Qui est responsable du réchauffement climatique et de la pollution ? Aujourd'hui, tout le monde se demande d'où proviennent toutes ces causes environnementales, mais ce qu'il faut comprendre c'est que la responsabilité n'est pas individuelle ou collective, elle est individuelle et collective.</p>
+                    <p>Parlons de la responsabilité individuelle qui est le moteur de départ de la responsabilité collective et donc du changement de la société. Je m'explique : la responsabilité individuelle fait partie de notre quotidien comme, par exemple, favoriser l'usage de transports écologiques pour les petits trajets ; trier davantage ses déchets ; réduire l'utilisation du plastique ; réduire l'utilisation de la cigarette...</p>
+                    <p>Tout cela ne serait que de petits gestes mais qui pourraient freiner la dégradation de l'environnement. Je vais maintenant vous montrer que la responsabilité individuelle mène à la responsabilité collective car, imaginons que je décide d'arrêter de porter de la "fast-fashion", alors cela ne changerait rien à la société car je serais seul à le faire.</p>
+                    <p>Mais imaginons que d'autres personnes appuient mon idée et qu'elles décident de faire comme moi, et que la consommation de la "fast-fashion" diminue grandement, alors cela deviendrait une force. Par contre, comme dit l'expression de Noël Mamère : « Ce n'est pas parce qu'on crie au loup qu'on ne risque pas d'être mangé ».</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
